@@ -23,6 +23,10 @@ this repository and prove the abstract axioms for their own Ramsey spaces.
 - `RamseySpace.TwoSorted.abstractRamsey_iff`
 - `RamseySpace.abstractEllentuck_textbook` — literal Theorem 5.4 statement
 - `RamseySpace.abstractEllentuck` — equivalent depth-form implementation
+- `RamseySpace.abstractEllentuck_characterization` — Ramsey iff Ellentuck Baire; Ramsey null iff Ellentuck meagre
+- `RamseySpace.isEllentuckCharacterization_of_textbook` — upgrade any established textbook topological Ramsey-space result
+- `RamseySpace.isRamseyNullOnBasicNeighborhoods_iff_isNowhereDense_ellentuck` — Ramsey null iff nowhere dense
+- `RamseySpace.baireMeasurableSet_ellentuck_of_isRamseyOnBasicNeighborhoods`, `RamseySpace.isNowhereDense_ellentuck_of_isRamseyNullOnBasicNeighborhoods` — elementary converses, no A.2–A.4 or closedness
 - `RamseySpace.TwoSorted.abstractEllentuck_textbook_via_abstractRamsey`
 - `RamseySpace.TwoSorted.abstractEllentuck_via_abstractRamsey`
 - `RamseySpace.Examples.Ellentuck.classicalEllentuck`

@@ -79,6 +79,26 @@ example (R : AbstractRamseySpace S)
     IsTopologicalRamseySpaceTextbook (S := S) :=
   TwoSorted.abstractEllentuck_textbook_via_abstractRamsey R hclosed
 
+/-- The converse requires no closedness or amalgamation hypotheses. -/
+example (target : Set S.Point)
+    (h : IsRamseyOnBasicNeighborhoods (S := S) target) :
+    @BaireMeasurableSet S.Point S.ellentuckTopology target :=
+  baireMeasurableSet_ellentuck_of_isRamseyOnBasicNeighborhoods h
+
+example (target : Set S.Point)
+    (h : IsRamseyNullOnBasicNeighborhoods (S := S) target) :
+    @IsNowhereDense S.Point S.ellentuckTopology target :=
+  isNowhereDense_ellentuck_of_isRamseyNullOnBasicNeighborhoods h
+
+example (R : AbstractRamseySpace S) (hclosed : S.IsTychonoffClosed)
+    (target : Set S.Point) :
+    (IsRamseyOnBasicNeighborhoods (S := S) target ↔
+      @BaireMeasurableSet S.Point S.ellentuckTopology target) ∧
+    (IsRamseyNullOnBasicNeighborhoods (S := S) target ↔
+      @IsMeagre S.Point S.ellentuckTopology target) := by
+  have h := abstractEllentuck_characterization R hclosed
+  exact ⟨h.1 target, h.2 target⟩
+
 end RamseySpace.PublishedEllentuckAudit
 
 #print axioms RamseySpace.ApproximationSystem.isTychonoffClosed_iff_isClosedApproximationImage

@@ -56,4 +56,12 @@ theorem abstractEllentuck_textbook
       ((S.isTychonoffClosed_iff_isClosedApproximationImage).1 hclosed))
 
 
+/-- The full abstract Ellentuck characterization for arbitrary subsets,
+with the textbook closedness and basic-neighborhood hypotheses. -/
+theorem abstractEllentuck_characterization
+    {S : ApproximationSystem.{u, v}} (R : AbstractRamseySpace S)
+    (hclosed : S.IsTychonoffClosed) :
+    IsEllentuckCharacterization (S := S) :=
+  isEllentuckCharacterization_of_textbook (abstractEllentuck_textbook R hclosed)
+
 end RamseySpace
