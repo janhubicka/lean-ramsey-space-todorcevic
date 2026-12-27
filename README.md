@@ -81,6 +81,14 @@ For mathematical proofs, a published-statement index, auxiliary lemmas and
 adversarial-audit records, see [the researcher wiki source](docs/wiki/README.md)
 and the live [GitHub Wiki](https://github.com/janhubicka/lean-ramsey-space-todorcevic/wiki).
 
+### Projection of Ramsey neighbourhoods
+
+`RamseySpace.NeighborhoodProjection` provides the abstract Baire/Ramsey
+transfer for continuous open maps with exact images and lifts of basic
+neighborhoods. It is independent of tree geometry; applications must prove
+those image and lifting hypotheses for their own approximation spaces.
+Import the module directly for a smaller dependency than `RamseySpace`.
+
 ## Licence
 
 The project-owned Lean formalisation and software scripts are licensed under [Apache-2.0](LICENSE), including the source at the BANANA dependency revision `54a9eb02f7f7bd2e942e95f7b44fc6f04f48892c`. Third-party material retains its existing notices and licence terms.
