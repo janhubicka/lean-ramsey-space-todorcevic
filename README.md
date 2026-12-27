@@ -87,7 +87,10 @@ and the live [GitHub Wiki](https://github.com/janhubicka/lean-ramsey-space-todor
 transfer for continuous open maps with exact images and lifts of basic
 neighborhoods. It is independent of tree geometry; applications must prove
 those image and lifting hypotheses for their own approximation spaces.
-Import the module directly for a smaller dependency than `RamseySpace`.
+`RamseySpace.ApproximationProjection` adds a level-indexed approximation-
+system interface, proves that its projection is continuous, open and
+surjective, and transfers the textbook topological Ramsey conclusions.
+Both modules can be imported directly; existing APIs are unchanged.
 
 ## Licence
 
