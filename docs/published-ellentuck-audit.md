@@ -17,7 +17,7 @@ The printed one-sorted axioms are represented as follows.
 | A.1(3) equal approximations have equal length and equal earlier approximations | level-indexed `Approx n` plus `coherent` | length equality is enforced by typing |
 | A.2(1) finite lower cones of `≤fin` | `Finitization.lowerFinite` | literal |
 | A.2(2) finitization of `≤` | `Finitization.realizesOrder` | literal |
-| A.2(3) initial-segment compatibility | `Finitization.prefix_leFin`, `Finitization.ofProperPrefix` | weak (non-strict) implementation; proper-prefix book hypothesis implies it |
+| A.2(3) initial-segment compatibility | `Finitization.prefix_leFin`, `Finitization.ofProperPrefix` | literal non-strict book axiom (pp. 93–94); stronger proper-prefix criterion is optional |
 | A.3(1) nonempty amalgamation at depth | `AbstractRamseySpace.amalgamation_nonempty` | literal |
 | A.3(2) `A ≤ B`, `[a,A]≠∅`, and `∅≠[a,A']⊆[a,A]` | `AbstractRamseySpace.amalgamation_refine_published` | literal; internal field drops only the A.3(1)-redundant nonemptiness conjunct |
 | A.4 one-step pigeonhole | `AbstractRamseySpace.pigeonhole` | complement is written equivalently as disjointness |
@@ -41,7 +41,7 @@ Theorem 5.4 says that a closed triple satisfying A.1--A.4 is a topological
 Ramsey space: every set with the property of Baire is Ramsey and every
 meagre set is Ramsey null.
 
-The public source-facing endpoint uses the weaker A.2(3), with the same conclusion. The proper-prefix constructor above bridges the book hypothesis without adding it to every downstream instance. The endpoint is
+The non-strict A.2(3) in the public interface matches the printed axiom. The optional proper-prefix constructor accepts a stronger sufficient criterion. The endpoint is
 
 `RamseySpace.abstractEllentuck_textbook`.
 

@@ -15,7 +15,7 @@ namespace TwoSorted
 
 universe uR vR uS vS
 
-/-- A.1--A.3 approximation data, without an order on the underlying objects. -/
+/-- Approximation data (book A.1; six-axiom A.1--A.3), without an order on the underlying objects. -/
 structure ApproximationSequence where
   Point : Type uR
   Approx : ℕ → Type vR

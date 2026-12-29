@@ -4,7 +4,7 @@ import RamseySpace.TwoSorted.SouslinClosure
 # Todorčević's Abstract Ramsey Theorem
 
 This is the two-sorted theorem for
-`(R,S,≤,≤⁰,r,s)` satisfying A.1--A.6 with the reduction sort S closed.
+`(R,S,≤,≤⁰,r,s)` satisfying the six-axiom interface (book A.1--A.4) with the reduction sort S closed.
 -/
 
 namespace RamseySpace

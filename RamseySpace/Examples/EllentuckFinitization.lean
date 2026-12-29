@@ -4,10 +4,11 @@ import RamseySpace.Examples.EllentuckBasic
 /-!
 # The classical Ellentuck space: finitization
 
-For finite approximations a,b we use the standard Ellentuck finitization
+For finite approximations a,b we use the finite-set inclusion finitization
 
   a ≤fin b  iff  range(a) ⊆ range(b).
 
+This valid finitization is not the same-max choice of the book, Example 5.1.1.
 This file verifies all parts of Todorčević's A.2.
 -/
 

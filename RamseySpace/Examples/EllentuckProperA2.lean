@@ -1,11 +1,11 @@
 import RamseySpace.Examples.EllentuckFinitization
 
 /-!
-# Proper initial segments in Todorčević's A.2(3)
+# A stronger proper-initial-segment property of Ellentuck space
 
 The general `Finitization.prefix_leFin` currently uses reflexive
-`IsInitial` on both sides. The published A.2(3) requires *proper*
-initial approximations. We prove that stronger statement directly for the
+`IsInitial` on both sides, as does the printed A.2(3). We prove the
+stronger proper-prefix variant directly for the
 classical Ellentuck space, and thus for any Hrushovski copy space obtained
 by exact reindexing of the classical space.
 
@@ -15,7 +15,7 @@ interface already enforces properness.
 
 namespace RamseySpace.Examples.Ellentuck
 
-/-- Classical Ellentuck satisfies the literal proper-prefix A.2(3). -/
+/-- Classical Ellentuck satisfies the stronger proper-prefix variant of A.2(3). -/
 theorem prefix_leFin_proper
     {n m k : ℕ} {a : Approx n} {b : Approx m} {c : Approx k}
     (hab : S.IsInitial a b) (hnm : n < m)

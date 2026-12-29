@@ -11,10 +11,9 @@ namespace RamseySpace
 
 universe u v
 
-/-- Finitization in the non-strict initial-segment form of A.2.
-The proper-prefix hypothesis of the book is sufficient; see
-`Finitization.ofProperPrefix`. Using the weaker conclusion here keeps the
-abstract theorem applicable to more systems. -/
+/-- Todorčević's A.2 (Chapter 5, p. 93), using non-strict initial segments.
+A stronger proper-prefix property, when convenient in an application,
+implies this interface by `Finitization.ofProperPrefix`. -/
 structure Finitization (S : ApproximationSystem.{u, v}) where
   leFin : S.FiniteApprox → S.FiniteApprox → Prop
   leFin_refl : ∀ a, leFin a a
@@ -33,8 +32,8 @@ namespace Finitization
 
 variable {S : ApproximationSystem.{u, v}} (F : Finitization S)
 
-/-- Construct the non-strict implementation interface from the published
-proper-prefix A.2(3). For equal-length initial segments, take the entire
+/-- Construct the non-strict book interface from the stronger
+proper-prefix variant of A.2(3). For equal-length initial segments, take the entire
 target approximation; for proper prefixes, use the supplied strict axiom. -/
 def ofProperPrefix
     (leFin : S.FiniteApprox → S.FiniteApprox → Prop)

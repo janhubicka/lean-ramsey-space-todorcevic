@@ -4,7 +4,8 @@ Lean 4 formalization of the two main abstract Ramsey-space theorems from
 Todorčević's *Introduction to Ramsey Spaces*:
 
 - the **Abstract Ramsey Theorem** for two-sorted systems
-  `(R, S, ≤, ≤⁰, r, s)` satisfying A.1--A.6;
+  `(R, S, ≤, ≤⁰, r, s)` satisfying the six-axiom interface
+  (book A.1--A.4);
 - the **Abstract Ellentuck Theorem** for a closed one-sorted
   approximation space satisfying A.1--A.4, with closedness stated in the
   book's Tychonoff-product form.
@@ -57,11 +58,10 @@ The source-facing one-sorted API follows Chapter 5 of Todorčević, with the fol
 - A.1 is represented by `ApproximationSystem`; levels of finite
   approximations are indexed in the type, so the "equal approximations have
   equal length" part of A.1(3) is enforced by typing.
-- A.2 is `Finitization`. The internally used A.2(3) permits
-  non-strict initial segments, which is sufficient for the argument.
-  The book's proper-prefix version implies it by
-  `Finitization.ofProperPrefix`; `Finitization.HasProperPrefixA2`
-  records the stronger property independently.
+- A.2 is `Finitization`. The book uses non-strict initial segments in
+  A.2(3) (pp. 93–94); the interface matches it.
+  `Finitization.ofProperPrefix` accepts a stronger sufficient criterion,
+  and `Finitization.HasProperPrefixA2` records it independently.
 - A.3(1) and A.4 are stored directly.  The internal A.3(2) field omits only
   the redundant printed conclusion `[a,A'] ≠ ∅`; A.3(1) derives it.
   `amalgamation_refine_published` restores the exact printed statement.
@@ -80,7 +80,8 @@ The source-facing one-sorted API follows Chapter 5 of Todorčević, with the fol
 See `docs/published-ellentuck-audit.md` for the line-by-line Chapter 5 audit.
 The corresponding Chapter 4 audit is
 `docs/published-abstract-ramsey-audit.md`; in particular, the two-sorted
-finitization interface assumes exactly the published A.4 clauses.
+finitization interface also works without the reflexivity and transitivity
+assumptions of the book's A.2.
 
 ## Reference
 

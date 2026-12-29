@@ -1,10 +1,10 @@
 import RamseySpace
 
 /-!
-Source-interface regression check for Todorčević's Chapter 4 A.4.
-The constructor below assumes exactly the five printed finitization clauses;
-in particular, no reflexivity, transitivity, or reduction-side prefix axiom
-for `≤fin` is available.
+Regression check for the weaker six-axiom finitization (A.4).
+The constructor below assumes the five finite-approximation clauses without
+requiring reflexivity, transitivity, or a reduction-side prefix axiom.
+The 2010 book's A.2 does require reflexivity and transitivity.
 -/
 
 namespace RamseySpace.TwoSorted.PublishedAbstractRamseyAudit

@@ -4,7 +4,7 @@ This is the source-controlled research wiki for [lean-ramsey-space-todorcevic](h
 
 The repository has two substantial mathematical theorems:
 
-* **Abstract Ramsey theorem, Chapter 4:** for a two-sorted system `(R,S,\le,\le^0,r,s)` satisfying A.1–A.6, with the reduction side closed.
+* **Abstract Ramsey theorem, Chapter 4:** for a two-sorted system `(R,S,\le,\le^0,r,s)` satisfying the six-axiom interface (book A.1–A.4), with the reduction side closed.
 * **Abstract Ellentuck theorem, Chapter 5, Theorem 5.4:** for a closed one-sorted approximation space satisfying A.1–A.4, every Baire set is Ramsey and every meagre set is Ramsey null.
 
 Both the direct one-sorted proof and the independent *diagonal specialization of the Chapter 4 theorem* are available. An instance for the classical Ellentuck space `[\mathbb N]^\omega` provides an end-to-end test.
@@ -14,7 +14,7 @@ Both the direct one-sorted proof and the independent *diagonal specialization of
 | Page | For |
 | --- | --- |
 | **[Using the library](Using-the-library.md)** | Lake dependency, imports, constructors and examples for new Ramsey spaces |
-| **[Published statements](Published-statements.md)** | Exact A.1–A.6 and A.1–A.4 correspondence, closedness and theorem scopes |
+| **[Published statements](Published-statements.md)** | Numbering and hypothesis correspondence, closedness and theorem scopes |
 | **[Proof architecture](Proof-architecture.md)** | Readable forcing, accept/reject, fusion, diagonal and Souslin proofs; comparisons with printed arguments |
 | **[Auxiliary lemmas](Auxiliary-lemmas.md)** | Index of useful finite-depth, prefix, fusion, topology, closure and finite-colour lemmas |
 | **[Adversarial referee record](Adversarial-referee-record.md)** | Separately executed mathematical, kernel-trust and minimality/dependency attack passes |

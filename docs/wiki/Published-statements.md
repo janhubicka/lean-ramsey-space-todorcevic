@@ -8,16 +8,16 @@ Here `R` is the object space, `S` the reduction space, `r_n(A)` and `s_n(X)` are
 
 | Printed ingredient | Lean declaration | Exact distinction |
 | --- | --- | --- |
-| A.1–A.3: first approximation is empty, separation, and coherence of initial segments | `TwoSorted.ApproximationSequence` for `R`; `ApproximationSystem` for `S` | `Approx n` is *indexed* by length, so no separate length-equality assertion is needed; `approx_surjective` says these are precisely realized approximations |
-| A.4: finite reduction cones and recovery of `\le` | `TwoSorted.ReductionFinitization` | **No reflexivity or transitivity of finite `\le_{fin}` is assumed in Chapter 4** |
-| A.4: finite cross cones, recovery of `\le^0`, mixed composition and prefix lifting | `TwoSorted.Finitization` | `leFin0` is between object and reduction *finite approximations*, not a single-sort shortcut |
-| A.5: nonempty amalgamation at depth and refinement | `TwoSorted.AbstractRamseySystem.amalgamation_nonempty` and `amalgamation_refine` | Depth represented by the predicate `HasDepth a Y d` rather than a partial numeral |
-| A.6: pigeonhole for next approximations | `TwoSorted.AbstractRamseySystem.pigeonhole_published` / `ofPublishedAxioms` | Published form starts with nonempty `[a,Y]`; the internal structure also supplies the uniquely determined depth proof |
+| Book A.1 (six-axiom A.1–A.3): first approximation is empty, separation, and coherence of initial segments | `TwoSorted.ApproximationSequence` for `R`; `ApproximationSystem` for `S` | `Approx n` is *indexed* by length, so no separate length-equality assertion is needed; `approx_surjective` says these are precisely realized approximations |
+| Book A.2 (six-axiom A.4): finite reduction cones and recovery of `\le` | `TwoSorted.ReductionFinitization` | The implementation omits reflexivity and transitivity; the book includes them |
+| Book A.2 (six-axiom A.4): finite cross cones, recovery of `\le^0`, mixed composition and prefix lifting | `TwoSorted.Finitization` | `leFin0` is between object and reduction *finite approximations*, not a single-sort shortcut |
+| Book A.3 (six-axiom A.5): nonempty amalgamation at depth and refinement | `TwoSorted.AbstractRamseySystem.amalgamation_nonempty` and `amalgamation_refine` | Depth represented by the predicate `HasDepth a Y d` rather than a partial numeral |
+| Book A.4 (six-axiom A.6): pigeonhole for next approximations | `TwoSorted.AbstractRamseySystem.pigeonhole_published` / `ofPublishedAxioms` | Published form starts with nonempty `[a,Y]`; the internal structure also supplies the uniquely determined depth proof |
 | Closed reduction sort | `P.Red.IsMetricallyClosed` | The object sort need not itself be closed |
 | Baire ⇔ Ramsey; meagre ⇔ null | `TwoSorted.abstractRamsey_iff` | The associated `S`-Baire and `S`-Ramsey notions are abstract, not Mathlib Baire-measurability |
 | Full package, including countable and Souslin closure | `TwoSorted.abstractRamsey_full` | `AbstractRamseyConclusion` groups the separately proved results |
 
-**Important negative test.** The Chapter 4 `ReductionFinitization` must *not* be replaced by the Chapter 5 `Finitization`: the latter requires a quasi-order and initial-segment law for the finite reduction relation, which are not part of Chapter 4's published A.4. The regression constructor in `scripts/CheckAbstractRamsey.lean` assumes only the Chapter 4 clauses.
+**Important negative test.** The Chapter 4 `ReductionFinitization` must *not* be replaced by the Chapter 5 `Finitization`: the latter requires a quasi-order and initial-segment law for the finite reduction relation, which are not needed by the weaker six-axiom formulation. The book requires the quasi-order but not the reduction-prefix axiom. The regression constructor in `scripts/CheckAbstractRamsey.lean` preserves the weaker hypotheses.
 
 ## Chapter 5 — Abstract Ellentuck theorem
 
@@ -30,7 +30,7 @@ This uses a single set of infinite objects `S.Point` with a quasi-order, approxi
 | A.1(3) length and coherence | indexed `Approx n`; `coherent` | The type index enforces equal length |
 | A.2(1) finite `\le_{fin}` lower cones | `Finitization.lowerFinite` | Used critically for finite decision and fusion |
 | A.2(2) approximation/order recovery | `Finitization.realizesOrder` | Direct equivalence |
-| A.2(3) prefix lifting | `Finitization.prefix_leFin`, `Finitization.ofProperPrefix` | Weak initial-segment form; strict book hypothesis implies it |
+| A.2(3) prefix lifting | `Finitization.prefix_leFin`, `Finitization.ofProperPrefix` | Exact non-strict book form; a stronger sufficient property is optional |
 | A.3(1) amalgamation nonemptiness | `AbstractRamseySpace.amalgamation_nonempty` | Nonempty basic neighborhoods at appropriate depths |
 | A.3(2) amalgamation refinement | `amalgamation_refine_published`, `ofPublishedAxioms` | The internal field omits only nonemptiness of output, **derivable from A.3(1)** |
 | A.4 one-step pigeonhole | `AbstractRamseySpace.pigeonhole` | Homogeneity expressed as containment or disjointness |

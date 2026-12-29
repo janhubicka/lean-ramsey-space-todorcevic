@@ -1,15 +1,17 @@
 # Published Abstract Ramsey audit
 
 Reference: Stevo Todorčević, *Introduction to Ramsey Spaces*, Chapter 4.
-For a convenient verbatim summary of the Chapter 4 axioms, see
-J. G. Mijares and J. E. Nieto, *A Parametrization of the Abstract Ramsey
-Theorem*, §2.
+The book uses A.1–A.4 (pp. 69–73). The library uses the common six-axiom
+numbering, as in J. G. Mijares and J. E. Nieto, *A Parametrization of the
+Abstract Ramsey Theorem*, §2. These formulations differ: the book's A.2
+requires a reflexive and transitive finite reduction relation, whereas
+the weaker six-axiom interface does not.
 
 This file records the source-facing correspondence for the two-sorted system
 `(R,S,≤,≤⁰,r,s)`.  The implementation may use derived depth lemmas, but the
 public data should not assume more than A.1--A.6.
 
-## A.1--A.3: approximation sequences
+## Book A.1 (six-axiom A.1--A.3): approximation sequences
 
 The object sort is `TwoSorted.ApproximationSequence`; the reduction sort
 reuses `ApproximationSystem`.  In both cases finite approximations are
@@ -23,10 +25,11 @@ nth approximation map.
 | A.2 separation | `separated` | equivalent extensional form |
 | A.3 coherence | level-indexed `Approx n`, `coherent` | length equality by typing |
 
-## A.4: finitization
+## Book A.2 (six-axiom A.4): finitization
 
-The published two-sorted A.4 does **not** require the reduction relation
-`≤fin` itself to be a quasi-order.  It asks only for finite lower cones,
+The weaker six-axiom A.4 does not require the reduction relation
+`≤fin` itself to be a quasi-order. The 2010 book explicitly does.
+The weaker form asks for finite lower cones,
 recovery of `≤`, recovery of `≤⁰`, the mixed transitivity clause, and the
 object-prefix lifting clause.
 
@@ -45,14 +48,14 @@ An earlier version reused the one-sorted Chapter 5 `Finitization` for the
 reduction side, which additionally assumed reflexivity, transitivity, and a
 reduction-prefix axiom.  Those assumptions were unused and have been removed.
 
-## A.5: amalgamation
+## Book A.3 (six-axiom A.5): amalgamation
 
 `AbstractRamseySystem.amalgamation_nonempty` and
 `AbstractRamseySystem.amalgamation_refine` are the two printed clauses.
 Depth is represented relationally by `Finitization.HasDepth a Y d` instead
 of by a partial integer-valued function.
 
-## A.6: pigeonhole
+## Book A.4 (six-axiom A.6): pigeonhole
 
 The internal field carries the unique depth witness explicitly because this
 is convenient for the forcing proof.  The source-facing theorem

@@ -81,7 +81,7 @@ import RamseySpace.TwoSorted.AbstractRamsey
 #check RamseySpace.TwoSorted.abstractRamsey_full
 ```
 
-Use `System.Obj` for the object-approximation sequence and `System.Red` for the ordered reduction space; put `le0` between them. Establish `ReductionFinitization` and the cross finite relation `leFin0`. Chapter 4's finite reduction relation does **not** have to be a quasi-order; imposing the Chapter 5 finitization record as a substitute is an unjustified strengthening.
+Use `System.Obj` for the object-approximation sequence and `System.Red` for the ordered reduction space; put `le0` between them. Establish `ReductionFinitization` and the cross finite relation `leFin0`. The six-axiom implementation does not require the finite reduction relation to be a quasi-order. The book assumes one, but the proof works without it; the Chapter 5 reduction-prefix axiom is also unnecessary.
 
 `TwoSorted.AbstractRamseySystem.ofPublishedAxioms` takes A.5 and the source-facing A.6; the compatibility predicate `F.HasDepth a Y d` is the *least* possible depth. Closedness is required only for `P.Red`. The result proves the `S`-Ramsey and `S`-Ramsey-null conclusions, plus their Baire/meagre characterizations and stronger countable/Souslin closure statements in `abstractRamsey_full`.
 

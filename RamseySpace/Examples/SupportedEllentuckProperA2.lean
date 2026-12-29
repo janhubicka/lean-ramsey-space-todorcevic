@@ -3,10 +3,10 @@ import RamseySpace.Examples.EllentuckProperA2
 import RamseySpace.Examples.SupportedEllentuck
 
 /-!
-# Published A.2(3) for finite-support Ellentuck copy domains
+# Proper-prefix lifting for finite-support Ellentuck copy domains
 
-The space of synthetic complete-support domains admits the actual strict
-A.2(3), not just the reflexive-prefix interface used by the general
+The space of synthetic complete-support domains admits a stronger strict
+variant of A.2(3), beyond the non-strict interface used by the general
 abstract Ramsey theorem. This result remains conditional on the
 singleton-support witnesses. The manuscript's functional-copy instance
 additionally requires exact range recognition from Track B.
@@ -14,7 +14,7 @@ additionally requires exact range recognition from Track B.
 
 namespace RamseySpace.Examples.Ellentuck
 
-/-- The classical Ellentuck finitization meets literal A.2(3). -/
+/-- The classical Ellentuck finitization meets the stronger proper-prefix property. -/
 theorem finitization_hasProperPrefixA2 :
     finitization.HasProperPrefixA2 := by
   intro n m k a b c hab hnm hbc

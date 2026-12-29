@@ -1,7 +1,7 @@
 import RamseySpace.Examples.SupportedEllentuckProperA2
 
 /-!
-Exact kernel-dependency audit for literal A.2(3) on the synthetic
+Exact kernel-dependency audit for the stronger proper-prefix variant of A.2(3) on the synthetic
 complete-support copy space. The functional-range identification of
 the manuscript is a separate theorem from Track B.
 -/

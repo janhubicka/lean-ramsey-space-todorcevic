@@ -9,20 +9,27 @@ statement in the reference book has been formalized.
 | Subject | Source-facing result / audit |
 | --- | --- |
 | A.1 of the one-sorted system | Level-indexed realized approximations, separated and coherent; the distinguished zero approximation and surjectivity imply the point sort is nonempty. |
-| A.2 | Non-strict prefix lifting suffices. The strict book hypothesis is explicitly accepted by `Finitization.ofProperPrefix`; strictness is separately recorded by `HasProperPrefixA2`. |
+| A.2 | Non-strict prefix lifting is exactly the printed A.2(3). The stronger optional criterion is accepted by `Finitization.ofProperPrefix`; strictness is separately recorded by `HasProperPrefixA2`. |
 | A.3 | The missing nonemptiness conjunct in the implementation variant is derived from A.3(1); the published constructor retains it. |
 | A.4 | Two colours are expressed as a subset and its complement; the nonempty witness follows from depth amalgamation. |
 | Abstract Ellentuck | `abstractEllentuck_textbook` uses Tychonoff closedness and nonempty basic neighbourhoods. `abstractEllentuck_characterization` supplies both converses. |
-| Chapter 4 | Distinct object and reduction sorts; the reduction finitization need not be a quasi-order. `TwoSorted.abstractRamsey_textbook` gives the full packaged conclusion (both equivalences, countable closure and Souslin closure) from Tychonoff closedness of the reduction sort. |
+| Chapter 4 | Distinct object and reduction sorts; the proof works without the finite quasi-order assumption in the book. `TwoSorted.abstractRamsey_textbook` gives the full packaged conclusion (both equivalences, countable closure and Souslin closure) from Tychonoff closedness of the reduction sort. |
 | Projection | `NeighborhoodProjection` requires exact images and coverage of **nonempty basic neighbourhoods**; surjectivity on points alone is not sufficient. The generic transfer uses continuity and openness. |
 | Sanity checks | Classical Ellentuck instance, exact reindexing / proper-prefix examples, identity projection, finite-colour corollaries and independent diagonal derivation. |
 
-The non-strict variant in the one-sorted interface is intentional. The
-previous description of A.2(3) as literally identical to the proper-prefix
-axiom was inaccurate and has been corrected. Existing application
-interfaces are unchanged. The two-sorted prefix-lifting convention should
-also be compared against the precise notation of Chapter 4 before any
-claim of literal theorem-by-theorem correspondence for the entire chapter.
+A direct check of the printed book (pp. 70–71 and 93–94) resolved two
+documentation errors. The book uses non-strict prefix lifting in both
+theories; the proper-prefix version is stronger, not the literal axiom.
+Chapter 4 uses A.1–A.4 and explicitly requires a reflexive, transitive finite
+reduction relation, unlike the weaker six-axiom formulation used internally.
+The Lean theorems already use the correct non-strict prefix and in the
+two-sorted case prove the result under weaker assumptions. The classical
+Ellentuck instance uses inclusion of finite ranges, rather than the
+same-maximum finitization chosen in Example 5.1.1. These distinctions
+affect documentation, not the validity of any proof.
+The page references are to Todorčević, *Introduction to Ramsey Spaces*,
+2010, Annals of Mathematics Studies 174.  See also Definition 4.22 and
+4.23 for the abstract Ramsey/Baire predicates.
 
 ## Proof assurance
 

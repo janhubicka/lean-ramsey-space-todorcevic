@@ -3,7 +3,10 @@ import Mathlib.Data.Nat.Find
 import RamseySpace.TwoSorted.Basic
 
 /-!
-# A.4 finitization for two-sorted Ramsey systems
+# Finitization for two-sorted Ramsey systems
+
+We use the common six-axiom numbering (A.4), e.g. Mijares–Nieto §2.
+Todorčević's 2010 book, pp. 70–71, numbers it A.2.
 -/
 
 namespace RamseySpace
@@ -13,10 +16,11 @@ universe uR vR uS vS
 
 /-- The reduction-side part of Todorčević's two-sorted A.4.
 
-Unlike the one-sorted Chapter 5 finitization axiom, Chapter 4 does not assume
-that `≤fin` is itself a quasi-order, nor does it impose a separate
-initial-segment compatibility axiom on reduction approximations.  It requires
-only finite lower cones and recovery of the infinite reduction order. -/
+The six-axiom variant does not require that `≤fin` itself be a quasi-order.
+The 2010 book does require reflexivity and transitivity, but our theorem
+does not use those additional assumptions. Neither two-sorted formulation
+needs a separate initial-segment compatibility axiom on reduction
+approximations. -/
 structure ReductionFinitization
     (S : ApproximationSystem.{uS, vS}) where
   leFin : S.FiniteApprox → S.FiniteApprox → Prop
@@ -25,7 +29,7 @@ structure ReductionFinitization
     ∀ X Y, S.le X Y ↔
       ∀ n, ∃ m, leFin (S.finiteApprox n X) (S.finiteApprox m Y)
 
-/-- Todorčević A.4 for `(R,S,≤,≤⁰,r,s)`.
+/-- Two-sorted finitization (book A.2; six-axiom A.4) for `(R,S,≤,≤⁰,r,s)`.
 
 `redFin` is exactly the reduction-side `≤fin` data required by A.4;
 `leFin0` is the cross finite relation `≤⁰fin`. -/

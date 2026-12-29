@@ -24,7 +24,7 @@ HasDepth a B d:
 
 Finite lower cones yield finite sets `depthApproximations B d`. This finiteness, rather than any global finite set of all approximations, drives decision at each stage. `exists_hasDepth_ge_of_le` is the unbounded-depth escape needed for countable unions and extensions.
 
-For two-sorted objects, the reduction finitization cannot be imported unchanged from the one-sorted theory: Chapter 4 A.4 deliberately assumes fewer properties of `≤fin`. The mixed `leFin0` and its prefix lifting lemma are separate.
+For two-sorted objects, the reduction finitization cannot be imported unchanged from the one-sorted theory: the weaker six-axiom finitization assumes fewer properties of `≤fin` than the book. The mixed `leFin0` and its prefix lifting lemma are separate.
 
 ## Stage 2: forcing by acceptance and rejection
 

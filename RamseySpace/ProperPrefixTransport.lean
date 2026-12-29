@@ -1,12 +1,12 @@
 import RamseySpace.EquivTransport
 
 /-!
-# Literal proper-prefix form of Todorčević's A.2(3)
+# A stronger proper-prefix variant of A.2(3)
 
 The basic `Finitization.prefix_leFin` field permits reflexive initial
 approximations, since `ApproximationSystem.IsInitial` uses `n ≤ m`.
-The literal published A.2(3) instead requires proper initial segments
-on both sides.
+The book uses this non-strict convention (pp. 93–94). Some applications
+supply the stronger proper-prefix property on both sides.
 
 This independent property records the strict conclusion and proves its
 preservation under exact reindexing. It does not alter the established
@@ -21,7 +21,7 @@ namespace Finitization
 
 variable {S : ApproximationSystem.{u, v}} {α : Type w}
 
-/-- Literal proper-prefix A.2(3): if a is a *proper* prefix of b and
+/-- Stronger proper-prefix variant of A.2(3): if a is a *proper* prefix of b and
 b ≤fin c, some *proper* prefix d of c satisfies a ≤fin d. -/
 def HasProperPrefixA2 (F : Finitization S) : Prop :=
   ∀ {n m k : ℕ} {a : S.Approx n} {b : S.Approx m} {c : S.Approx k},
@@ -31,7 +31,7 @@ def HasProperPrefixA2 (F : Finitization S) : Prop :=
     ∃ (j : ℕ) (d : S.Approx j),
       j < k ∧ S.IsInitial d c ∧ F.leFin ⟨n, a⟩ ⟨j, d⟩
 
-/-- A strict published A.2(3) proof transports to a space whose
+/-- A proof of the stronger proper-prefix variant transports to a space whose
 approximations and order were transported by a genuine point bijection. -/
 theorem reindex_hasProperPrefixA2
     (F : Finitization S) (e : α ≃ S.Point)
