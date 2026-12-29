@@ -30,7 +30,7 @@ This uses a single set of infinite objects `S.Point` with a quasi-order, approxi
 | A.1(3) length and coherence | indexed `Approx n`; `coherent` | The type index enforces equal length |
 | A.2(1) finite `\le_{fin}` lower cones | `Finitization.lowerFinite` | Used critically for finite decision and fusion |
 | A.2(2) approximation/order recovery | `Finitization.realizesOrder` | Direct equivalence |
-| A.2(3) prefix lifting | `Finitization.prefix_leFin` | Written with typed `IsInitial` |
+| A.2(3) prefix lifting | `Finitization.prefix_leFin`, `Finitization.ofProperPrefix` | Weak initial-segment form; strict book hypothesis implies it |
 | A.3(1) amalgamation nonemptiness | `AbstractRamseySpace.amalgamation_nonempty` | Nonempty basic neighborhoods at appropriate depths |
 | A.3(2) amalgamation refinement | `amalgamation_refine_published`, `ofPublishedAxioms` | The internal field omits only nonemptiness of output, **derivable from A.3(1)** |
 | A.4 one-step pigeonhole | `AbstractRamseySpace.pigeonhole` | Homogeneity expressed as containment or disjointness |

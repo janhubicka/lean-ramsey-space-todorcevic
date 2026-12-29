@@ -1,3 +1,4 @@
+import Mathlib.Data.Set.Card
 import RamseySpace.Examples.EllentuckBasic
 
 /-!

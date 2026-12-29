@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the exact revision used."
+title: "Abstract Ramsey spaces and the Abstract Ellentuck Theorem in Lean"
+type: software
+authors:
+  - name: "lean-ramsey-space-todorcevic contributors"
+repository-code: "https://github.com/janhubicka/lean-ramsey-space-todorcevic"
+license: Apache-2.0
+abstract: "Reusable Lean 4 formalization of the abstract Ramsey and Ellentuck theorems."

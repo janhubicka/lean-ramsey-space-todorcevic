@@ -68,7 +68,7 @@ builds the internal structure from this source-facing formulation.
 
 ## Closedness and theorem
 
-Only the reduction sort is required to be closed.  The final theorem is
+Only the reduction sort is required to be closed.  The full source-facing theorem is `TwoSorted.abstractRamsey_textbook` with Tychonoff closedness. The implementation-side theorem is
 `TwoSorted.abstractRamsey`, with `abstractRamsey_iff` exposing the
 Baire/Ramsey and meagre/Ramsey-null equivalences.  The diagonal development
 then derives the one-sorted Abstract Ellentuck theorem from this Chapter 4

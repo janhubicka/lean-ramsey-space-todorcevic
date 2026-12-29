@@ -11,7 +11,10 @@ namespace RamseySpace
 
 universe u v
 
-/-- Todorčević's finitization axiom A.2. -/
+/-- Finitization in the non-strict initial-segment form of A.2.
+The proper-prefix hypothesis of the book is sufficient; see
+`Finitization.ofProperPrefix`. Using the weaker conclusion here keeps the
+abstract theorem applicable to more systems. -/
 structure Finitization (S : ApproximationSystem.{u, v}) where
   leFin : S.FiniteApprox → S.FiniteApprox → Prop
   leFin_refl : ∀ a, leFin a a
@@ -29,6 +32,36 @@ structure Finitization (S : ApproximationSystem.{u, v}) where
 namespace Finitization
 
 variable {S : ApproximationSystem.{u, v}} (F : Finitization S)
+
+/-- Construct the non-strict implementation interface from the published
+proper-prefix A.2(3). For equal-length initial segments, take the entire
+target approximation; for proper prefixes, use the supplied strict axiom. -/
+def ofProperPrefix
+    (leFin : S.FiniteApprox → S.FiniteApprox → Prop)
+    (leFin_refl : ∀ a, leFin a a)
+    (leFin_trans : ∀ {a b c}, leFin a b → leFin b c → leFin a c)
+    (lowerFinite : ∀ b, Set.Finite {a | leFin a b})
+    (realizesOrder : ∀ X Y, S.le X Y ↔
+      ∀ n, ∃ m, leFin (S.finiteApprox n X) (S.finiteApprox m Y))
+    (hprefix : ∀ {n m k : ℕ} {a : S.Approx n} {b : S.Approx m}
+      {c : S.Approx k}, S.IsInitial a b → n < m →
+      leFin ⟨m, b⟩ ⟨k, c⟩ →
+      ∃ (j : ℕ) (e : S.Approx j), j < k ∧ S.IsInitial e c ∧
+        leFin ⟨n, a⟩ ⟨j, e⟩) : Finitization S where
+  leFin := leFin
+  leFin_refl := leFin_refl
+  leFin_trans := leFin_trans
+  lowerFinite := lowerFinite
+  realizesOrder := realizesOrder
+  prefix_leFin := by
+    intro n m k a b c hab hbc
+    rcases lt_or_eq_of_le hab.1 with hlt | heq
+    · obtain ⟨j, e, _, hec, hae⟩ := hprefix hab hlt hbc
+      exact ⟨j, e, hec, hae⟩
+    · subst m
+      have h := S.isInitial_eq_sameLevel hab
+      subst b
+      exact ⟨k, c, S.isInitial_refl c, hbc⟩
 
 /-- d is the least level of B above the finite approximation a. -/
 def HasDepth {n : ℕ} (a : S.Approx n) (B : S.Point) (d : ℕ) : Prop :=

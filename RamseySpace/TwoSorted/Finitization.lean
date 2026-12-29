@@ -1,3 +1,5 @@
+import Mathlib.Data.Set.Finite.Lattice
+import Mathlib.Data.Nat.Find
 import RamseySpace.TwoSorted.Basic
 
 /-!

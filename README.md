@@ -17,8 +17,25 @@ The general development is application-independent. Three existing downstream in
 and `lean-dualtree`—serve as regression tests. Future projects can depend on
 this repository and prove the abstract axioms for their own Ramsey spaces.
 
+## Install and verify
+
+The repository pins Lean 4.35.0-rc3, Mathlib and all of Mathlib's transitive
+dependencies. From a clean checkout, using the toolchain selected by
+`lean-toolchain`:
+
+```sh
+lake exe cache get
+bash scripts/audit_all_axioms_local.sh
+```
+
+For a downstream Lake package, pin this repository by an immutable commit
+SHA, not a moving branch. Use `import RamseySpace` for the whole library,
+or import one of the specific modules below. Do not use `lake update` when
+reproducing a recorded release.
+
 ## Main theorem entry points
 
+- `RamseySpace.TwoSorted.abstractRamsey_textbook` — full Chapter 4 conclusion with Tychonoff closedness
 - `RamseySpace.TwoSorted.abstractRamsey`
 - `RamseySpace.TwoSorted.abstractRamsey_iff`
 - `RamseySpace.abstractEllentuck_textbook` — literal Theorem 5.4 statement
@@ -35,12 +52,16 @@ this repository and prove the abstract axioms for their own Ramsey spaces.
 
 ## Published Chapter 5 interface
 
-The source-facing one-sorted API follows Chapter 5 of Todorčević literally:
+The source-facing one-sorted API follows Chapter 5 of Todorčević, with the following explicitly documented representation choices:
 
 - A.1 is represented by `ApproximationSystem`; levels of finite
   approximations are indexed in the type, so the "equal approximations have
   equal length" part of A.1(3) is enforced by typing.
-- A.2 is `Finitization`.
+- A.2 is `Finitization`. The internally used A.2(3) permits
+  non-strict initial segments, which is sufficient for the argument.
+  The book's proper-prefix version implies it by
+  `Finitization.ofProperPrefix`; `Finitization.HasProperPrefixA2`
+  records the stronger property independently.
 - A.3(1) and A.4 are stored directly.  The internal A.3(2) field omits only
   the redundant printed conclusion `[a,A'] ≠ ∅`; A.3(1) derives it.
   `amalgamation_refine_published` restores the exact printed statement.
@@ -90,8 +111,10 @@ those image and lifting hypotheses for their own approximation spaces.
 `RamseySpace.ApproximationProjection` adds a level-indexed approximation-
 system interface, proves that its projection is continuous, open and
 surjective, and transfers the textbook topological Ramsey conclusions.
-Both modules can be imported directly; existing APIs are unchanged.
+Both modules can be imported directly or through `RamseySpace`; existing APIs are unchanged.
+
+See [release audit](docs/release-audit.md) for proof assurance and remaining release checks.
 
 ## Licence
 
-The project-owned Lean formalisation and software scripts are licensed under [Apache-2.0](LICENSE), including the source at the BANANA dependency revision `54a9eb02f7f7bd2e942e95f7b44fc6f04f48892c`. Third-party material retains its existing notices and licence terms.
+The project-owned Lean formalisation and software scripts are licensed under [Apache-2.0](LICENSE). Third-party material retains its existing notices and licence terms.
